@@ -76,8 +76,8 @@ h4 {
 .app {
   position: relative;
   min-height: 100dvh;
-  padding: calc(env(safe-area-inset-top, 0) + 1rem) 1rem calc(env(safe-area-inset-bottom, 0) + 7rem);
-  max-width: 720px;
+  padding: calc(env(safe-area-inset-top, 0) + 0.75rem) 0.75rem calc(env(safe-area-inset-bottom, 0) + 6.5rem);
+  max-width: 1400px;
   margin: 0 auto;
 }
 
@@ -223,9 +223,9 @@ h4 {
   gap: 0.5rem;
   overflow-x: auto;
   padding: 0.25rem 0 0.75rem;
-  margin: 0 -1rem;
-  padding-left: 1rem;
-  padding-right: 1rem;
+  margin: 0 -0.75rem;
+  padding-left: 0.75rem;
+  padding-right: 0.75rem;
   scrollbar-width: none;
 }
 
@@ -719,11 +719,26 @@ h4 {
 }
 
 @media (min-width: 600px) {
+  body {
+    font-size: 22px;
+  }
   .app-title {
     font-size: 1.5rem;
   }
   .score-value {
     font-size: 2.2rem;
+  }
+}
+
+@media (min-width: 900px) {
+  body {
+    font-size: 24px;
+  }
+  .app-title {
+    font-size: 1.8rem;
+  }
+  .score-value {
+    font-size: 2.6rem;
   }
 }
 
