@@ -14,7 +14,7 @@ import { colorForCategory } from './utils/colors';
 import { sound } from './utils/sound';
 
 export default function App() {
-  const { state, addChore, deleteChore, toggleChore, setSoundOn, clearArchive, allCategories } = useChores();
+  const { state, addChore, deleteChore, toggleChore, setSoundOn, clearArchive, undoArchiveEntry, allCategories } = useChores();
   const { canInstall, ios, installed, install, showHint, showIosHint, hideIosHint } = useInstallPrompt();
 
   const [addOpen, setAddOpen] = useState(false);
@@ -142,6 +142,7 @@ export default function App() {
         entries={state.archive}
         onClose={() => setArchiveOpen(false)}
         onClear={clearArchive}
+        onUndoEntry={undoArchiveEntry}
       />
 
       <Confetti trigger={confetti.trigger} x={confetti.x} y={confetti.y} />

@@ -106,6 +106,25 @@ export function useChores() {
     sound.click();
   }, []);
 
+  const undoArchiveEntry = useCallback((entryId: string) => {
+    setState((s) => {
+      const entry = s.archive.find((a) => a.id === entryId);
+      if (!entry) return s;
+      const chore = s.chores.find((c) => c.id === entry.choreId);
+      return {
+        ...s,
+        score: s.score - entry.points,
+        archive: s.archive.filter((a) => a.id !== entryId),
+        chores: chore
+          ? s.chores.map((c) =>
+              c.id === chore.id ? { ...c, done: false, completedAt: undefined } : c
+            )
+          : s.chores,
+      };
+    });
+    sound.undo();
+  }, []);
+
   const allCategories: Category[] = [...CATEGORIES, ...state.customCategories.filter((c) => !CATEGORIES.includes(c as never))];
 
   return {
@@ -115,6 +134,7 @@ export function useChores() {
     toggleChore,
     setSoundOn,
     clearArchive,
+    undoArchiveEntry,
     allCategories,
   };
 }

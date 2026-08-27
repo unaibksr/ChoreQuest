@@ -7,6 +7,7 @@ interface Props {
   entries: ArchiveEntry[];
   onClose: () => void;
   onClear: () => void;
+  onUndoEntry: (id: string) => void;
 }
 
 function dayKey(ts: number): string {
@@ -28,7 +29,7 @@ function timeLabel(ts: number): string {
   return new Date(ts).toLocaleTimeString(undefined, { hour: '2-digit', minute: '2-digit' });
 }
 
-export function ArchiveModal({ open, entries, onClose, onClear }: Props) {
+export function ArchiveModal({ open, entries, onClose, onClear, onUndoEntry }: Props) {
   const grouped = useMemo(() => {
     const map = new Map<string, ArchiveEntry[]>();
     for (const e of entries) {
@@ -63,6 +64,14 @@ export function ArchiveModal({ open, entries, onClose, onClear }: Props) {
                     <span className="name">{e.name}</span>
                     <span className="pts">{e.points >= 0 ? '+' : ''}{e.points}</span>
                     <span className="time">{timeLabel(e.completedAt)}</span>
+                    <button
+                      className="archive-undo"
+                      onClick={() => onUndoEntry(e.id)}
+                      aria-label={`Undo ${e.name}, revert ${e.points} points`}
+                      title="Reverse this entry and revert points"
+                    >
+                      UNDO
+                    </button>
                   </div>
                 ))}
               </div>
